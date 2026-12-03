@@ -2,8 +2,10 @@ package guru.springframework.spring_webapp.bootstrap;
 
 import guru.springframework.spring_webapp.domain.Author;
 import guru.springframework.spring_webapp.domain.Book;
+import guru.springframework.spring_webapp.domain.Publisher;
 import guru.springframework.spring_webapp.repository.AuthorRepository;
 import guru.springframework.spring_webapp.repository.BookRepository;
+import guru.springframework.spring_webapp.repository.PublisherRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -12,10 +14,12 @@ public class BootsrapData implements CommandLineRunner {
 
     private final AuthorRepository authorRepository;
     private final BookRepository bookRepository;
+    private final PublisherRepository publisherRepository;
 
-    public BootsrapData(AuthorRepository authorRepository, BookRepository bookRepository) {
+    public BootsrapData(AuthorRepository authorRepository, BookRepository bookRepository, PublisherRepository publisherRepository) {
         this.authorRepository = authorRepository;
         this.bookRepository = bookRepository;
+        this.publisherRepository = publisherRepository;
     }
 
     @Override
@@ -51,5 +55,12 @@ public class BootsrapData implements CommandLineRunner {
         System.out.println("In bootstrap");
         System.out.println("Author count: " + authorRepository.count());
         System.out.println("Book count: " + bookRepository.count());
+
+        Publisher publisher = new Publisher();
+        publisher.setPublisherName("My Publisher");
+        publisher.setAddress("123 Main");
+        publisherRepository.save(publisher);
+
+        System.out.println("Publisher Count: " + publisherRepository.count());
     }
 }

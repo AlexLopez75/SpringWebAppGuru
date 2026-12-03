@@ -48,6 +48,8 @@ public class BootsrapData implements CommandLineRunner {
 
         nickSaved.getBooks().add(tflSaved);
         ruskoSaved.getBooks().add(echoSaved);
+        tflSaved.getAuthors().add(nickSaved);
+        echoSaved.getAuthors().add(ruskoSaved);
 
         Publisher publisher = new Publisher();
         publisher.setPublisherName("My Publisher");

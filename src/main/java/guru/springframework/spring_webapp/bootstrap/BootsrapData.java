@@ -48,18 +48,25 @@ public class BootsrapData implements CommandLineRunner {
 
         nickSaved.getBooks().add(tflSaved);
         ruskoSaved.getBooks().add(echoSaved);
-
-        authorRepository.save(nickSaved);
-        authorRepository.save(ruskoSaved);
-
-        System.out.println("In bootstrap");
-        System.out.println("Author count: " + authorRepository.count());
-        System.out.println("Book count: " + bookRepository.count());
+        tflSaved.getAuthors().add(nickSaved);
+        echoSaved.getAuthors().add(ruskoSaved);
 
         Publisher publisher = new Publisher();
         publisher.setPublisherName("My Publisher");
         publisher.setAddress("123 Main");
-        publisherRepository.save(publisher);
+        Publisher savedPublisher = publisherRepository.save(publisher);
+
+        tfl.setPublisher(savedPublisher);
+        echo.setPublisher(savedPublisher);
+
+        authorRepository.save(nickSaved);
+        authorRepository.save(ruskoSaved);
+        bookRepository.save(tflSaved);
+        bookRepository.save(echoSaved);
+
+        System.out.println("In bootstrap");
+        System.out.println("Author count: " + authorRepository.count());
+        System.out.println("Book count: " + bookRepository.count());
 
         System.out.println("Publisher Count: " + publisherRepository.count());
     }
